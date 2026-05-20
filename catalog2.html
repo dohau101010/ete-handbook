@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Catalog & Brand Guidelines</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #faf7f2;
+            --warm-white: #ffffff;
+            --ink: #1a1208;
+            --ink-muted: #6b5e4e;
+            --ink-light: #b0a090;
+            --gold: #c9923a;
+            --gold-light: #f0d5a8;
+            --gold-pale: #fdf3e3;
+            --rust: #c45c2b;
+            --sage: #7b9e87;
+            --sage-light: #e8f0eb;
+            --red-soft: #e8453c;
+            --card-radius: 12px;
+            --shadow-soft: 0 2px 20px rgba(26,18,8,0.07);
+            --shadow-hover: 0 16px 48px rgba(26,18,8,0.14);
+            --transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--cream);
+            color: var(--ink);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ===== HEADER ===== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(250,247,242,0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(201,146,58,0.15);
+            padding: 0 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: var(--ink);
+            text-transform: uppercase;
+        }
+        .logo span { color: var(--gold); }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-tab {
+            padding: 8px 18px;
+            border-radius: 60px;
+            border: 1.5px solid transparent;
+            background: transparent;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--ink-muted);
+            cursor: pointer;
+            transition: var(--transition);
+            letter-spacing: 0.02em;
+        }
+        .nav-tab:hover { color: var(--gold); background: var(--gold-pale); border-color: rgba(201,146,58,0.2); }
+        .nav-tab.active {
+            background: var(--ink);
+            color: #fff;
+            border-color: var(--ink);
+        }
+
+        /* ===== PAGES ===== */
+        .page { display: none; }
+        .page.active { display: block; }
+
+        /* ===== HERO ===== */
+        .hero {
+            padding: 80px 48px 56px;
+            max-width: 1440px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        .hero-eyebrow::before {
+            content: '';
+            width: 24px;
+            height: 1.5px;
+            background: var(--gold);
+            display: block;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 5vw, 5rem);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+            max-width: 680px;
+            margin-bottom: 24px;
+        }
+        .hero h1 em { font-style: italic; color: var(--gold); }
+
+        .hero-sub {
+            font-size: 1.05rem;
+            color: var(--ink-muted);
+            font-weight: 400;
+            max-width: 460px;
+            line-height: 1.65;
+        }
+
+        /* ===== GUIDE SECTIONS ===== */
+        .guide-hero {
+            padding: 80px 48px 40px;
+            max-width: 1440px;
+            margin: 0 auto;
+            position: relative;
+            margin-bottom: 0;
+        }
+
+        .guide-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 4vw, 4.2rem);
+            font-weight: 900;
+            line-height: 1.08;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+            max-width: 760px;
+            margin-bottom: 20px;
+        }
+        .guide-hero h1 em { font-style: italic; color: var(--gold); }
+
+        .guide-hero-sub {
+            font-size: 1rem;
+            color: var(--ink-muted);
+            max-width: 650px;
+            line-height: 1.7;
+        }
+
+        /* ===== RULES SECTION (NEW) ===== */
+        .rules-container {
+            padding: 0 48px 60px;
+            max-width: 1440px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 24px;
+        }
+
+        .rule-card {
+            background: var(--warm-white);
+            border: 1px solid rgba(26,18,8,0.06);
+            border-radius: var(--card-radius);
+            padding: 32px;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .rule-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(201,146,58,0.3);
+            z-index: 2;
+        }
+
+        .rule-card.wide-rule {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: start;
+        }
+
+        .rule-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 8px;
+        }
+
+        .rule-num {
+            font-family: 'DM Mono', monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gold);
+            background: var(--gold-pale);
+            padding: 6px 12px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rule-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.3;
+        }
+
+        .rule-desc {
+            font-size: 0.95rem;
+            color: var(--ink-muted);
+            line-height: 1.65;
+        }
+
+        .rule-example {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px dashed rgba(26,18,8,0.15);
+        }
+
+        .example-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--ink-light);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        /* Color Examples */
+        .color-theme-box {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .color-theme-info {
+            flex: 1;
+        }
+        .color-theme-name {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--ink);
+            margin-bottom: 6px;
+        }
+        .swatch-group {
+            display: flex;
+            gap: 6px;
+        }
+        .swatch {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.1);
+            position: relative;
+            cursor: help;
+        }
+        .swatch:hover::after {
+            content: attr(title);
+            position: absolute;
+            bottom: 100%; left: 50%;
+            transform: translateX(-50%);
+            background: var(--ink); color: #fff;
+            padding: 4px 8px; border-radius: 4px;
+            font-size: 0.7rem; white-space: nowrap;
+            margin-bottom: 6px; z-index: 10;
+        }
+
+        /* Font Examples */
+        .font-showcase {
+            background: var(--cream);
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(26,18,8,0.04);
+        }
+        .font-type-label {
+            font-size: 0.7rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .font-serif-demo {
+            font-family: 'Playfair Display', 'Garamond', 'Times New Roman', serif;
+            font-size: 1.4rem;
+            color: var(--ink);
+            line-height: 1.2;
+        }
+        .font-sans-demo {
+            font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+            font-size: 0.95rem;
+            color: var(--ink-muted);
+            margin-top: 6px;
+        }
+        .font-names {
+            font-size: 0.75rem;
+            color: var(--ink-light);
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        /* Do/Don't list */
+        .do-dont-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .do-list, .dont-list { list-style: none; }
+        .do-list li, .dont-list li {
+            position: relative;
+            padding-left: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: var(--ink-muted);
+        }
+        .do-list li::before { content: '✓'; position: absolute; left: 0; color: var(--sage); font-weight: bold; }
+        .dont-list li::before { content: '✕'; position: absolute; left: 0; color: var(--red-soft); font-weight: bold; }
+
+
+        /* ===== FILTER BAR ===== */
+        .filter-bar {
+            padding: 0 48px 48px;
+            max-width: 1440px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--ink-light);
+            margin-right: 8px;
+        }
+
+        .filter-btn {
+            background: var(--warm-white);
+            border: 1.5px solid rgba(26,18,8,0.1);
+            color: var(--ink-muted);
+            padding: 9px 22px;
+            border-radius: 60px;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            font-size: 0.88rem;
+            transition: var(--transition);
+            box-shadow: var(--shadow-soft);
+        }
+        .filter-btn:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-pale); transform: translateY(-1px); }
+        .filter-btn.active { background: var(--ink); color: var(--warm-white); border-color: var(--ink); box-shadow: 0 4px 16px rgba(26,18,8,0.2); }
+        .filter-btn.starred-filter { display: flex; align-items: center; gap: 6px; }
+
+        /* ===== BENTO GRID ===== */
+        .gallery-wrapper {
+            padding: 0 48px 80px;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 230px;
+            gap: 18px;
+            grid-auto-flow: dense;
+        }
+
+        .bento-item { grid-column: span 1; grid-row: span 1; }
+        .bento-item.wide { grid-column: span 2; }
+        .bento-item.tall { grid-row: span 2; }
+        .bento-item.large { grid-column: span 2; grid-row: span 2; }
+
+        /* ===== CARD ===== */
+        .card {
+            position: relative;
+            border-radius: var(--card-radius);
+            overflow: hidden;
+            cursor: pointer;
+            background: var(--warm-white);
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(26,18,8,0.06);
+            transition: var(--transition);
+            height: 100%;
+        }
+        .card:hover { transform: translateY(-5px) scale(1.01); box-shadow: var(--shadow-hover); border-color: rgba(201,146,58,0.3); z-index: 2; }
+        .card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); display: block; }
+        .card:hover img { transform: scale(1.06); }
+
+        .card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(26,18,8,0.88) 0%, rgba(26,18,8,0.3) 45%, transparent 75%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 22px;
+        }
+        .card:hover .card-overlay { opacity: 1; }
+        .card-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 8px; transform: translateY(8px); transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+        .card:hover .card-title { transform: translateY(0); }
+        .card-meta { display: flex; align-items: center; justify-content: space-between; transform: translateY(8px); transition: transform 0.38s 0.04s cubic-bezier(0.22, 1, 0.36, 1); }
+        .card:hover .card-meta { transform: translateY(0); }
+        .card-index { font-size: 0.78rem; color: rgba(255,255,255,0.65); font-weight: 400; }
+        .badge { background: var(--gold); color: #fff; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 9px; border-radius: 4px; }
+        
+        .card-num {
+            position: absolute; top: 14px; left: 14px; width: 30px; height: 30px;
+            background: rgba(255,255,255,0.92); color: var(--ink);
+            font-size: 0.72rem; font-weight: 700; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12); backdrop-filter: blur(4px);
+            transition: var(--transition); opacity: 0.9;
+        }
+        .card:hover .card-num { background: var(--gold); color: #fff; opacity: 1; }
+
+        .card-star-btn {
+            position: absolute; top: 12px; right: 12px; width: 32px; height: 32px;
+            border-radius: 50%; border: none; background: rgba(255,255,255,0.88);
+            color: #ccc; font-size: 1rem; cursor: pointer; display: flex;
+            align-items: center; justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15); backdrop-filter: blur(4px);
+            transition: var(--transition); z-index: 5; line-height: 1;
+        }
+        .card-star-btn:hover { transform: scale(1.15); background: rgba(255,255,255,0.98); }
+        .card-star-btn.starred { color: #f5c518; background: rgba(255,255,255,0.95); }
+
+        .card-note-indicator {
+            position: absolute; bottom: 12px; left: 12px; background: rgba(26,18,8,0.75);
+            color: rgba(255,255,255,0.9); font-size: 0.68rem; padding: 3px 8px 3px 6px;
+            border-radius: 20px; display: flex; align-items: center; gap: 4px;
+            backdrop-filter: blur(6px); pointer-events: none; opacity: 0;
+            transition: opacity 0.2s ease; max-width: calc(100% - 80px);
+            overflow: hidden; white-space: nowrap; text-overflow: ellipsis; z-index: 4;
+        }
+        .card:hover .card-note-indicator { opacity: 1; }
+        .card-note-indicator.has-note { opacity: 0.85; }
+        .card:hover .card-note-indicator.has-note { opacity: 1; }
+
+        /* ===== LIGHTBOX (giữ nguyên style cũ) ===== */
+        .lightbox { position: fixed; inset: 0; background: rgba(15, 12, 8, 0.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; z-index: 1000; transition: opacity 0.3s ease; }
+        .lightbox.active { opacity: 1; pointer-events: auto; }
+        .lightbox.focus-mode .lightbox-topbar, .lightbox.focus-mode .lightbox-caption, .lightbox.focus-mode .nav-btn { opacity: 0; pointer-events: none; }
+        .lightbox.focus-mode { background: #000; }
+        .lightbox-topbar { position: fixed; top: 0; left: 0; right: 0; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; z-index: 1020; transition: opacity 0.3s ease; background: linear-gradient(to bottom, rgba(15,12,8,0.85) 0%, transparent 100%); }
+        .topbar-left { display: flex; align-items: center; gap: 16px; }
+        .lb-title { font-family: 'Playfair Display', serif; font-size: 1rem; color: rgba(255,255,255,0.9); font-weight: 700; }
+        .lb-count-pill { font-size: 0.75rem; font-weight: 600; color: rgba(255,255,255,0.55); background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); padding: 3px 12px; border-radius: 20px; letter-spacing: 0.06em; }
+        .topbar-right { display: flex; align-items: center; gap: 8px; }
+        .icon-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.8); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; transition: all 0.2s ease; backdrop-filter: blur(8px); }
+        .icon-btn:hover { background: var(--gold); border-color: var(--gold); color: #fff; transform: scale(1.08); }
+        .icon-btn.active-btn { background: var(--gold); border-color: var(--gold); color: #fff; }
+        .icon-btn.star-active { background: rgba(245,197,24,0.2); border-color: #f5c518; color: #f5c518; }
+        .zoom-indicator { position: fixed; top: 72px; left: 50%; transform: translateX(-50%); background: rgba(15,12,8,0.85); border: 1px solid rgba(201,146,58,0.4); color: rgba(255,255,255,0.9); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; padding: 6px 16px; border-radius: 20px; backdrop-filter: blur(8px); z-index: 1025; opacity: 0; transition: opacity 0.25s ease; pointer-events: none; white-space: nowrap; }
+        .zoom-indicator.show { opacity: 1; }
+        .lightbox-stage { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .lightbox-img-wrap { position: relative; transition: transform 0.12s ease; border-radius: 6px; overflow: hidden; will-change: transform; }
+        .lightbox-img-wrap.snap { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+        .lightbox img { display: block; max-width: 88vw; max-height: 80vh; object-fit: contain; user-select: none; -webkit-user-drag: none; transition: opacity 0.2s ease; }
+        .zoom-controls { position: fixed; bottom: 24px; right: 28px; display: flex; align-items: center; gap: 6px; z-index: 1020; transition: opacity 0.3s ease; }
+        .lightbox.focus-mode .zoom-controls { opacity: 0; pointer-events: none; }
+        .zoom-btn { width: 36px; height: 36px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.8); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; font-weight: 700; transition: all 0.2s ease; backdrop-filter: blur(8px); }
+        .zoom-btn:hover { background: rgba(201,146,58,0.5); border-color: var(--gold); color: #fff; }
+        .zoom-reset { padding: 0 12px; width: auto; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; min-width: 52px; }
+        .nav-btn { position: fixed; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.7); border: 1.5px solid rgba(255,255,255,0.16); width: 52px; height: 52px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; display: flex; justify-content: center; align-items: center; transition: var(--transition); z-index: 1010; backdrop-filter: blur(8px); }
+        .nav-btn:hover { background: var(--gold); color: #fff; border-color: var(--gold); box-shadow: 0 8px 24px rgba(201,146,58,0.4); transform: translateY(-50%) scale(1.08); }
+        .lightbox.zoomed .nav-btn { opacity: 0.3; pointer-events: none; }
+        .prev-btn { left: 24px; } .next-btn { right: 24px; }
+        .thumb-strip { position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 1015; padding: 8px 12px; background: rgba(15,12,8,0.7); border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(12px); max-width: 90vw; overflow-x: auto; scrollbar-width: none; transition: opacity 0.3s ease; }
+        .thumb-strip::-webkit-scrollbar { display: none; }
+        .lightbox.focus-mode .thumb-strip { opacity: 0; pointer-events: none; }
+        .thumb { width: 42px; height: 32px; border-radius: 5px; overflow: hidden; cursor: pointer; border: 2px solid transparent; transition: all 0.2s ease; flex-shrink: 0; opacity: 0.5; position: relative; }
+        .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .thumb:hover { opacity: 0.85; border-color: rgba(201,146,58,0.6); }
+        .thumb.active-thumb { opacity: 1; border-color: var(--gold); transform: scale(1.08); }
+        .thumb.is-starred::after { content: '★'; position: absolute; top: 1px; right: 2px; font-size: 0.55rem; color: #f5c518; line-height: 1; }
+        .lightbox.zoomed .lightbox-stage { cursor: grab; }
+        .lightbox.zoomed.dragging .lightbox-stage { cursor: grabbing; }
+
+        /* ===== NOTE PANEL IN LIGHTBOX ===== */
+        .note-panel { position: fixed; top: 70px; right: 0; width: 320px; bottom: 0; background: rgba(15,12,8,0.92); border-left: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(20px); z-index: 1018; display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1); padding: 0; }
+        .note-panel.open { transform: translateX(0); }
+        .note-panel-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 14px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+        .note-panel-title { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 700; color: rgba(255,255,255,0.85); display: flex; align-items: center; gap: 8px; }
+        .note-close-btn { width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15); background: transparent; color: rgba(255,255,255,0.5); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; transition: all 0.2s ease; }
+        .note-close-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+        .note-img-name { padding: 10px 20px; font-size: 0.75rem; color: var(--gold); font-weight: 600; letter-spacing: 0.06em; background: rgba(201,146,58,0.08); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .note-textarea { flex: 1; background: transparent; border: none; outline: none; color: rgba(255,255,255,0.8); font-family: 'DM Sans', sans-serif; font-size: 0.88rem; line-height: 1.65; padding: 18px 20px; resize: none; }
+        .note-textarea::placeholder { color: rgba(255,255,255,0.25); }
+        .note-panel-footer { padding: 14px 20px; border-top: 1px solid rgba(255,255,255,0.07); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .note-char-count { font-size: 0.72rem; color: rgba(255,255,255,0.3); }
+        .note-save-btn { background: var(--gold); color: #fff; border: none; padding: 8px 20px; border-radius: 20px; font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; display: flex; align-items: center; gap: 6px; }
+        .note-save-btn:hover { background: var(--rust); transform: scale(1.03); }
+        .note-save-btn.saving { opacity: 0.7; pointer-events: none; }
+        .note-saved-toast { display: flex; align-items: center; gap: 5px; font-size: 0.75rem; color: var(--sage); opacity: 0; transition: opacity 0.3s ease; }
+        .note-saved-toast.show { opacity: 1; }
+
+        /* ===== FOOTER & STATUS ===== */
+        .site-footer { text-align: center; padding: 32px 48px; border-top: 1px solid rgba(26,18,8,0.08); font-size: 0.8rem; color: var(--ink-light); }
+        .firebase-status { position: fixed; bottom: 20px; left: 20px; font-size: 0.7rem; color: rgba(255,255,255,0.4); background: rgba(15,12,8,0.7); padding: 5px 10px; border-radius: 20px; backdrop-filter: blur(8px); z-index: 9999; opacity: 0; transition: opacity 0.3s ease; pointer-events: none; }
+        .firebase-status.show { opacity: 1; }
+        .firebase-status.ok { color: #7b9e87; }
+        .firebase-status.err { color: #e8453c; }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .hero, .guide-hero { animation: fadeUp 0.7s ease both; }
+        .rules-container { animation: fadeUp 0.7s 0.1s ease both; }
+        .filter-bar { animation: fadeUp 0.7s 0.2s ease both; }
+        .bento-item { animation: fadeUp 0.5s ease both; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1100px) {
+            .bento-grid { grid-template-columns: repeat(3, 1fr); }
+            .rules-container { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .site-header, .guide-hero, .rules-container, .filter-bar, .gallery-wrapper { padding-left: 20px; padding-right: 20px; }
+            .guide-hero { padding-top: 48px; }
+            .rules-container { grid-template-columns: 1fr; }
+            .rule-card.wide-rule { grid-template-columns: 1fr; }
+            .bento-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 180px; gap: 12px; }
+            .bento-item.wide, .bento-item.large { grid-column: span 1; }
+            .bento-item.tall, .bento-item.large { grid-row: span 1; }
+            .nav-btn { width: 40px; height: 40px; font-size: 1rem; }
+            .prev-btn { left: 8px; } .next-btn { right: 8px; }
+            .thumb-strip { bottom: 60px; }
+            .header-nav { display: none; }
+            .note-panel { width: 100%; top: auto; bottom: 0; height: 55vh; transform: translateY(100%); border-left: none; border-top: 1px solid rgba(255,255,255,0.08); }
+            .note-panel.open { transform: translateY(0); }
+        }
+        @media (max-width: 480px) {
+            .bento-grid { grid-template-columns: 1fr; grid-auto-rows: 220px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="logo">Design<span>.</span>Catalog</div>
+    </header>
+
+    <!-- ==================== PAGE: GALLERY ==================== -->
+    <div id="page-gallery" class="page active">
+
+        <div class="guide-hero">
+            <div class="hero-eyebrow">Bộ sưu tập cao cấp</div>
+            <h1>Brand & Design <em>Guidelines</em></h1>
+            <p class="guide-hero-sub">Bộ quy chuẩn thiết kế toàn diện dành cho Phòng Truyền thông. Đọc kỹ và tuân thủ nghiêm ngặt trước khi triển khai bất kỳ ấn phẩm nào cho dự án ETE Program Handbook.</p>
+        </div>
+
+        <!-- ===== 10 RULES SECTION ===== -->
+        <div class="rules-container">
+            <!-- Rule 1 -->
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span class="rule-num">01</span>
+                    <h3 class="rule-title">Tổng quan phong cách<br>(Visual Identity)</h3>
+                </div>
+                <p class="rule-desc">Yêu cầu nắm rõ phần này để định hình đúng phong cách chung của toàn bộ dự án (tối giản, hiện đại, trẻ trung hay học thuật). Khi thiết kế, cần bám sát mood & tone (formal hoặc creative) và thể hiện đúng tinh thần cốt lõi, đảm bảo mọi ấn phẩm đầu ra đều đi chung một hướng thị giác đồng nhất.</p>
+            </div>
+
+            <!-- Rule 2 -->
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span class="rule-num">02</span>
+                    <h3 class="rule-title">Nguyên tắc thiết kế chung<br>(Design Principles)</h3>
+                </div>
+                <p class="rule-desc">Khi triển khai, yêu cầu tuân thủ các nguyên tắc nền tảng: giữ thiết kế tối giản, dễ đọc và đảm bảo tính đồng bộ trên toàn hệ thống. Cần phân cấp thị giác rõ ràng theo thứ tự ưu tiên (title > subtitle > body) và đặc biệt lưu ý không lạm dụng các hiệu ứng rườm rà gây rối mắt.</p>
+            </div>
+
+            <!-- Rule 3: Colors (With Examples) -->
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span class="rule-num">03</span>
+                    <h3 class="rule-title">Hệ thống màu sắc<br>(Color System)</h3>
+                </div>
+                <p class="rule-desc">Sử dụng chính xác bảng màu đã quy định, bao gồm màu chủ đạo, màu phụ và màu nhấn. Vui lòng tuân thủ chặt chẽ tỷ lệ phối màu (70–20–10) và luôn pick đúng các mã màu HEX/RGB.</p>
+                <div class="rule-example">
+                    <div class="example-title">Theme tham khảo: Academic Classic</div>
+                    <div class="color-theme-box">
+                        <div class="color-theme-info">
+                            <div class="color-theme-name">Harvard Crimson & Cream</div>
+                            <div class="swatch-group">
+                                <div class="swatch" style="background: #A51C30;" title="Crimson Red #A51C30"></div>
+                                <div class="swatch" style="background: #1E1E1E;" title="Charcoal Ink #1E1E1E"></div>
+                                <div class="swatch" style="background: #F9F6F0;" title="Cream White #F9F6F0"></div>
+                                <div class="swatch" style="background: #D4AF37;" title="Classic Gold #D4AF37"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="example-title">Theme tham khảo: Modern ECE Tech</div>
+                    <div class="color-theme-box">
+                        <div class="color-theme-info">
+                            <div class="color-theme-name">Electric Blue & Slate</div>
+                            <div class="swatch-group">
+                                <div class="swatch" style="background: #2563EB;" title="Tech Blue #2563EB"></div>
+                                <div class="swatch" style="background: #0F172A;" title="Deep Slate #0F172A"></div>
+                                <div class="swatch" style="background: #F8FAFC;" title="Ice White #F8FAFC"></div>
+                                <div class="swatch" style="background: #10B981;" title="Signal Green #10B981"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rule 4: Typography (With Examples) -->
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span class="rule-num">04</span>
+                    <h3 class="rule-title">Typography<br>(Font chữ)</h3>
+                </div>
+                <p class="rule-desc">Chỉ sử dụng đúng font chữ chính và phụ đã được quy định, tuyệt đối không tự ý dùng font ngoài hệ thống. Tuân thủ nghiêm ngặt các thông số kích thước và khoảng cách dòng (line-height).</p>
+                <div class="rule-example">
+                    <div class="example-title">Gợi ý Font cho Sổ tay Cao cấp</div>
+                    <div class="font-showcase">
+                        <div class="font-type-label">Heading (Serif)</div>
+                        <div class="font-serif-demo">Ag</div>
+                        <div class="font-names">Garamond, Playfair Display, Minion Pro</div>
+                    </div>
+                    <div class="font-showcase">
+                        <div class="font-type-label">Body Text (Sans-Serif)</div>
+                        <div class="font-sans-demo">The quick brown fox jumps over the lazy dog.</div>
+                        <div class="font-names">Helvetica Neue, Inter, DM Sans</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rule 5 -->
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span class="rule-num">05</span>
+                    <h3 class="rule-title">Bố cục & Grid<br>(Layout System)</h3>
+                </div>
+                <p class="rule-desc">Mọi thiết kế phải được căn chỉnh dựa trên một hệ thống lưới chuẩn mực (1 cột hoặc 2 cột). Chú ý thiết lập margin, padding đúng chuẩn, sắp xếp vị trí thống nhất (ưu tiên căn lề trái) để tạo không gian (whitespace) thoáng đãng.</p>
+            </div>
+
+            <!-- Rule 6 -->
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span class="rule-num">06</span>
+                    <h3 class="rule-title">Hệ thống hình ảnh<br>(Image Style)</h3>
+                </div>
+                <p class="rule-desc">Xử lý hình ảnh với độ sáng và tone màu đồng nhất. Cắt ảnh theo đúng tỉ lệ quy định (1:1, 16:9...). Tuyệt đối không sử dụng hình ảnh chất lượng thấp, bị vỡ nét, mờ hoặc dính watermark bản quyền.</p>
+            </div>
+
+            <!-- Rule 7 -->
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span class="rule-num">07</span>
+                    <h3 class="rule-title">Icon & Infographic<br>(Visual Assets)</h3>
+                </div>
+                <p class="rule-desc">Khi dùng icon, biểu đồ, quy trình, hãy chọn đúng style quy chuẩn (line, solid, hay minimal). Đồng bộ độ dày nét vẽ (stroke weight) và kích thước của các icon để hòa hợp với tổng thể giao diện.</p>
+            </div>
+
+            <!-- Rule 8 -->
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span class="rule-num">08</span>
+                    <h3 class="rule-title">Quy chuẩn nội dung<br>(Content Formatting)</h3>
+                </div>
+                <p class="rule-desc">Xử lý chữ viết mạch lạc: thống nhất cách viết hoa/thường tiêu đề. Chủ động sử dụng bullet point thay cho đoạn văn quá dài, và áp dụng highlight/bold cho keyword đúng quy chuẩn để làm nổi bật thông tin.</p>
+            </div>
+
+            <!-- Rule 9: Do / Don't -->
+            <div class="rule-card wide-rule">
+                <div>
+                    <div class="rule-header">
+                        <span class="rule-num">09</span>
+                        <h3 class="rule-title">Nên / Tránh<br>(DO / DON'T)</h3>
+                    </div>
+                    <p class="rule-desc">Đọc kỹ phần này để tránh các lỗi sai cơ bản phải sửa đi sửa lại. Giữ thiết kế thông thoáng và tập trung vào trải nghiệm người đọc.</p>
+                </div>
+                <div class="rule-example" style="border-top: none; padding-top: 0;">
+                    <div class="do-dont-list">
+                        <div>
+                            <div class="example-title" style="color: var(--sage);">NÊN LÀM (DO)</div>
+                            <ul class="do-list">
+                                <li>Tận dụng không gian trắng (Whitespace).</li>
+                                <li>Phân cấp tiêu đề (H1, H2, Body) rõ ràng.</li>
+                                <li>Sử dụng hình ảnh chất lượng cao.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="example-title" style="color: var(--red-soft);">TRÁNH (DON'T)</div>
+                            <ul class="dont-list">
+                                <li>Dùng quá 3 màu sắc/font chữ trên 1 trang.</li>
+                                <li>Tự ý đổi tỷ lệ logo (kéo giãn méo mó).</li>
+                                <li>Nhồi nhét text sát viền lề (thiếu margin).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rule 10 -->
+            <div class="rule-card">
+                <div class="rule-header">
+                    <span class="rule-num">10</span>
+                    <h3 class="rule-title">Template & Thực tế<br>(Templates)</h3>
+                </div>
+                <p class="rule-desc">Trước khi triển khai, tham khảo kỹ các mẫu bên dưới. Các template dùng cho poster, banner, handbook đã được định dạng chuẩn chỉnh. Hãy bám sát cấu trúc mẫu để sản xuất nhanh chóng và đúng quy chuẩn nhất.</p>
+            </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+            <span class="filter-label">Lọc theo:</span>
+            <button class="filter-btn active" data-filter="all">Tất cả</button>
+            <button class="filter-btn" data-filter="avif">AVIF</button>
+            <button class="filter-btn" data-filter="webp">WEBP</button>
+            <button class="filter-btn" data-filter="jpg">JPG</button>
+            <button class="filter-btn starred-filter" data-filter="starred">
+                <span class="star-icon">★</span> Đã đánh dấu
+            </button>
+        </div>
+
+        <!-- Grid Gallery -->
+        <div class="gallery-wrapper">
+            <div class="bento-grid" id="galleryGrid"></div>
+        </div>
+
+        <footer class="site-footer">
+            © 2026–2027 ETE Program Handbook — Design Catalog Showcase
+        </footer>
+    </div>
+
+
+    <!-- ==================== LIGHTBOX ==================== -->
+    <div class="lightbox" id="lightboxModal">
+        <div class="lightbox-topbar">
+            <div class="topbar-left">
+                <span class="lb-title" id="lbTitle"></span>
+                <span class="lb-count-pill" id="lbCount"></span>
+            </div>
+            <div class="topbar-right">
+                <button class="icon-btn" id="lbStarBtn" title="Đánh dấu sao (S)">☆</button>
+                <button class="icon-btn" id="lbNoteBtn" title="Ghi chú (N)">✏️</button>
+                <button class="icon-btn" id="resetZoomBtn" title="Reset zoom (0)">⊙</button>
+                <button class="icon-btn" id="focusModeBtn" title="Chế độ tập trung (F)">⛶</button>
+                <button class="icon-btn" id="closeBtn" title="Đóng (Esc)">✕</button>
+            </div>
+        </div>
+        <div class="zoom-indicator" id="zoomIndicator"></div>
+        <button class="nav-btn prev-btn" id="prevBtn">&#10094;</button>
+        <button class="nav-btn next-btn" id="nextBtn">&#10095;</button>
+        <div class="lightbox-stage" id="lbStage">
+            <div class="lightbox-img-wrap" id="imgWrap">
+                <img src="" alt="Preview" id="lightboxImg">
+            </div>
+        </div>
+        <div style="display: none;" class="thumb-strip" id="thumbStrip"></div>
+        <div style="display: none;" class="zoom-controls">
+            <button class="zoom-btn" id="zoomOutBtn">−</button>
+            <button class="zoom-btn zoom-reset" id="zoomResetBtn2">100%</button>
+            <button class="zoom-btn" id="zoomInBtn">+</button>
+        </div>
+
+        <!-- Note Panel -->
+        <div class="note-panel" id="notePanel">
+            <div class="note-panel-header">
+                <div class="note-panel-title"><span>✏️</span> Ghi chú</div>
+                <button class="note-close-btn" id="noteCloseBtn">✕</button>
+            </div>
+            <div class="note-img-name" id="noteImgName">—</div>
+            <textarea class="note-textarea" id="noteTextarea" placeholder="Nhập ghi chú cho hình này... (màu sắc, bố cục, nhận xét, v.v.)" maxlength="500"></textarea>
+            <div class="note-panel-footer">
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <span class="note-char-count" id="noteCharCount">0 / 500</span>
+                    <span class="note-saved-toast" id="noteSavedToast">✓ Đã lưu</span>
+                </div>
+                <button class="note-save-btn" id="noteSaveBtn">💾 Lưu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase status toast -->
+    <div class="firebase-status" id="firebaseStatus"></div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import { getDatabase, ref, set, get, onValue } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyAtj1SB8ZlBhwChqRr7V_9hJQSqCW5zdjo",
+        authDomain: "dht-trace.firebaseapp.com",
+        databaseURL: "https://dht-trace-default-rtdb.firebaseio.com",
+        projectId: "dht-trace",
+        storageBucket: "dht-trace.appspot.com",
+        messagingSenderId: "436573278890",
+        appId: "1:436573278890:web:1c73f0e0c5f7f8ee60b6d3",
+        measurementId: "G-3G5HGVCL6W"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    // ===== STATUS TOAST =====
+    const fbStatus = document.getElementById('firebaseStatus');
+    function showStatus(msg, type = 'ok', duration = 2000) {
+        fbStatus.textContent = msg;
+        fbStatus.className = 'firebase-status show ' + type;
+        clearTimeout(fbStatus._t);
+        fbStatus._t = setTimeout(() => fbStatus.classList.remove('show'), duration);
+    }
+
+    // ===== STATE =====
+    const imageData = {};
+
+    // ===== GALLERY DATA =====
+    const fileNames = [
+        "ref1.avif","ref1.webp","ref1.jpg",
+        "ref2.avif","ref2.webp","ref2.jpg",
+        "ref3.avif","ref3.webp","ref3.jpg",
+        "ref4.avif","ref4.webp",
+        "ref5.webp",
+        "ref7.webp",
+        "ref8.avif","ref8.webp",
+        "ref9.avif","ref9.webp",
+        "ref10.avif","ref10.webp",
+        "ref11.avif","ref11.webp",
+        "ref12.avif","ref12.webp",
+        "ref13.avif","ref13.webp",
+        "ref14.avif","ref14.webp",
+        "ref15.avif","ref15.webp",
+        "ref16.avif","ref17.avif","ref18.avif",
+        "ref19.avif","ref20.avif","ref21.avif",
+        "ref22.avif","ref23.avif","ref4.jpg",
+        "ref5.jpg","ref6.jpg","ref7.jpg","ref8.jpg",
+        "ref16.webp","ref17.webp","ref18.webp",
+        "ref19.webp","ref20.webp","ref21.webp",
+        "ref22.webp","ref23.webp","ref24.webp",
+        "ref26.webp",
+    ];
+
+    const sizePattern = ['standard','tall','wide','standard','large','standard','standard','wide','tall','standard'];
+
+    const galleryData = fileNames.map((fn, i) => ({
+        src: `img/${fn}`,
+        title: `Mẫu ${fn.split('.')[0].toUpperCase()}`,
+        ext: fn.split('.').pop().toLowerCase(),
+        size: sizePattern[i % sizePattern.length]
+    }));
+
+    let currentFilteredData = [...galleryData];
+    let currentIndex = 0;
+    let activeFilter = 'all';
+
+    // ===== ZOOM STATE =====
+    let scale = 1, panX = 0, panY = 0;
+    const MIN_SCALE = 1, MAX_SCALE = 8, ZOOM_STEP = 0.25;
+    let isDragging = false, dragStartX = 0, dragStartY = 0, panStartX = 0, panStartY = 0;
+    let zoomIndicatorTimer = null;
+    let notePanelOpen = false;
+
+    // ===== ELEMENTS =====
+    const grid          = document.getElementById('galleryGrid');
+    const lightbox      = document.getElementById('lightboxModal');
+    const lbStage       = document.getElementById('lbStage');
+    const imgWrap       = document.getElementById('imgWrap');
+    const lightboxImg   = document.getElementById('lightboxImg');
+    const lbTitle       = document.getElementById('lbTitle');
+    const lbCount       = document.getElementById('lbCount');
+    const thumbStrip    = document.getElementById('thumbStrip');
+    const zoomIndicator = document.getElementById('zoomIndicator');
+    const zoomResetBtn2 = document.getElementById('zoomResetBtn2');
+    const focusModeBtn  = document.getElementById('focusModeBtn');
+    const lbStarBtn     = document.getElementById('lbStarBtn');
+    const lbNoteBtn     = document.getElementById('lbNoteBtn');
+    const notePanel     = document.getElementById('notePanel');
+    const noteCloseBtn  = document.getElementById('noteCloseBtn');
+    const noteTextarea  = document.getElementById('noteTextarea');
+    const noteImgName   = document.getElementById('noteImgName');
+    const noteCharCount = document.getElementById('noteCharCount');
+    const noteSaveBtn   = document.getElementById('noteSaveBtn');
+    const noteSavedToast= document.getElementById('noteSavedToast');
+
+    // ===== FIREBASE KEY HELPER =====
+    function srcToKey(src) {
+        return src.replace(/[^a-zA-Z0-9_-]/g, '_');
+    }
+
+    // ===== LOAD ALL DATA FROM FIREBASE =====
+    async function loadAllData() {
+        try {
+            const snap = await get(ref(db, 'design-catalog'));
+            if (snap.exists()) {
+                const data = snap.val();
+                Object.keys(data).forEach(k => {
+                    const item = galleryData.find(d => srcToKey(d.src) === k);
+                    if (item) {
+                        imageData[item.src] = data[k];
+                    }
+                });
+            }
+            buildGrid();
+            showStatus('✓ Đã tải dữ liệu', 'ok', 2000);
+        } catch(e) {
+            console.error(e);
+            buildGrid();
+            showStatus('⚠ Không kết nối được Firebase', 'err', 3000);
+        }
+    }
+
+    // ===== SAVE ITEM TO FIREBASE =====
+    async function saveItemData(src) {
+        const key = srcToKey(src);
+        const d = imageData[src] || {};
+        try {
+            await set(ref(db, `design-catalog/${key}`), {
+                src: src,
+                starred: d.starred || false,
+                note: d.note || '',
+                updatedAt: new Date().toISOString()
+            });
+            showStatus('✓ Đã lưu', 'ok', 1500);
+        } catch(e) {
+            console.error(e);
+            showStatus('✗ Lỗi lưu Firebase', 'err', 3000);
+        }
+    }
+
+    // ===== GET CURRENT ITEM SRC =====
+    function currentSrc() {
+        return currentFilteredData[currentIndex]?.src || null;
+    }
+
+    // ===== STAR TOGGLE =====
+    async function toggleStar(src) {
+        if (!imageData[src]) imageData[src] = { starred: false, note: '' };
+        imageData[src].starred = !imageData[src].starred;
+        updateStarUI(src);
+        updateCardStarUI(src);
+        await saveItemData(src);
+    }
+
+    function updateStarUI(src) {
+        const isStarred = imageData[src]?.starred;
+        lbStarBtn.textContent = isStarred ? '★' : '☆';
+        lbStarBtn.classList.toggle('star-active', !!isStarred);
+        lbStarBtn.title = isStarred ? 'Bỏ đánh dấu sao (S)' : 'Đánh dấu sao (S)';
+        const thumbs = thumbStrip.querySelectorAll('.thumb');
+        thumbs.forEach((t, i) => {
+            const tSrc = currentFilteredData[i]?.src;
+            t.classList.toggle('is-starred', !!(imageData[tSrc]?.starred));
+        });
+    }
+
+    function updateCardStarUI(src) {
+        const btn = grid.querySelector(`[data-src="${CSS.escape(src)}"] .card-star-btn`);
+        if (!btn) return;
+        const isStarred = imageData[src]?.starred;
+        btn.classList.toggle('starred', !!isStarred);
+        btn.textContent = isStarred ? '★' : '☆';
+        btn.title = isStarred ? 'Bỏ đánh dấu' : 'Đánh dấu sao';
+        updateCardNoteUI(src);
+    }
+
+    function updateCardNoteUI(src) {
+        const wrap = grid.querySelector(`[data-src="${CSS.escape(src)}"]`);
+        if (!wrap) return;
+        const indicator = wrap.querySelector('.card-note-indicator');
+        if (!indicator) return;
+        const note = imageData[src]?.note || '';
+        if (note.trim()) {
+            indicator.textContent = '📝 ' + note;
+            indicator.classList.add('has-note');
+        } else {
+            indicator.textContent = '';
+            indicator.classList.remove('has-note');
+        }
+    }
+
+    // ===== BUILD GRID =====
+    function buildGrid() {
+        grid.innerHTML = '';
+        galleryData.forEach((item, i) => {
+            const wrap = document.createElement('div');
+            wrap.className = `bento-item ${item.size}`;
+            wrap.setAttribute('data-format', item.ext);
+            wrap.setAttribute('data-src', item.src);
+            wrap.style.animationDelay = `${(i % 12) * 0.04}s`;
+
+            const isStarred = imageData[item.src]?.starred || false;
+            const note = imageData[item.src]?.note || '';
+
+            wrap.innerHTML = `
+                <div class="card">
+                    <img src="${item.src}" alt="${item.title}" loading="lazy">
+                    <span class="card-num">${String(i+1).padStart(2,'0')}</span>
+                    <button class="card-star-btn ${isStarred ? 'starred' : ''}" title="${isStarred ? 'Bỏ đánh dấu' : 'Đánh dấu sao'}">${isStarred ? '★' : '☆'}</button>
+                    <div class="card-note-indicator ${note.trim() ? 'has-note' : ''}">${note.trim() ? '📝 ' + note : ''}</div>
+                    <div class="card-overlay">
+                        <div class="card-title">${item.title}</div>
+                        <div class="card-meta">
+                            <span class="card-index">Bản xem trước</span>
+                            <span class="badge">${item.ext}</span>
+                        </div>
+                    </div>
+                </div>`;
+
+            const starBtn = wrap.querySelector('.card-star-btn');
+            starBtn.addEventListener('click', async (e) => {
+                e.stopPropagation();
+                await toggleStar(item.src);
+                if (activeFilter === 'starred') applyFilter('starred');
+            });
+
+            wrap.addEventListener('click', () => {
+                const idx = currentFilteredData.findIndex(d => d.src === item.src);
+                currentIndex = idx === -1 ? 0 : idx;
+                openLightbox();
+            });
+
+            grid.appendChild(wrap);
+        });
+    }
+
+    // ===== FILTER =====
+    function applyFilter(f) {
+        activeFilter = f;
+        if (f === 'all') {
+            currentFilteredData = [...galleryData];
+        } else if (f === 'starred') {
+            currentFilteredData = galleryData.filter(d => imageData[d.src]?.starred);
+        } else {
+            currentFilteredData = galleryData.filter(d => d.ext === f);
+        }
+        document.querySelectorAll('.bento-item').forEach(el => {
+            const src = el.getAttribute('data-src');
+            const fmt = el.getAttribute('data-format');
+            let match = false;
+            if (f === 'all') match = true;
+            else if (f === 'starred') match = !!(imageData[src]?.starred);
+            else match = fmt === f;
+
+            if (match) {
+                el.style.display = 'block';
+                requestAnimationFrame(() => { el.style.opacity = '1'; el.style.transform = ''; });
+            } else {
+                el.style.opacity = '0';
+                setTimeout(() => { if (!match) el.style.display = 'none'; }, 280);
+            }
+        });
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', e => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            e.target.closest('.filter-btn').classList.add('active');
+            const f = e.target.closest('.filter-btn').getAttribute('data-filter');
+            applyFilter(f);
+        });
+    });
+
+    // ===== THUMBS =====
+    function buildThumbs() {
+        thumbStrip.innerHTML = '';
+        currentFilteredData.forEach((item, i) => {
+            const t = document.createElement('div');
+            t.className = 'thumb' + (i === currentIndex ? ' active-thumb' : '') + (imageData[item.src]?.starred ? ' is-starred' : '');
+            t.innerHTML = `<img src="${item.src}" loading="lazy" alt="">`;
+            t.addEventListener('click', (e) => { e.stopPropagation(); currentIndex = i; updateLightbox(); });
+            thumbStrip.appendChild(t);
+        });
+    }
+
+    function updateThumbActive() {
+        thumbStrip.querySelectorAll('.thumb').forEach((t, i) => {
+            t.classList.toggle('active-thumb', i === currentIndex);
+            const s = currentFilteredData[i]?.src;
+            t.classList.toggle('is-starred', !!(imageData[s]?.starred));
+        });
+        const active = thumbStrip.querySelector('.active-thumb');
+        if (active) active.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+
+    // ===== ZOOM =====
+    function applyTransform(animated) {
+        if (animated) { imgWrap.classList.add('snap'); setTimeout(() => imgWrap.classList.remove('snap'), 360); }
+        imgWrap.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+        zoomResetBtn2.textContent = Math.round(scale * 100) + '%';
+        lightbox.classList.toggle('zoomed', scale > 1.01);
+    }
+
+    function clampPan() {
+        if (scale <= 1) { panX = 0; panY = 0; return; }
+        const rendW = lightboxImg.offsetWidth * scale;
+        const rendH = lightboxImg.offsetHeight * scale;
+        const maxX = Math.max(0, (rendW - window.innerWidth) / 2);
+        const maxY = Math.max(0, (rendH - window.innerHeight) / 2);
+        panX = Math.max(-maxX, Math.min(maxX, panX));
+        panY = Math.max(-maxY, Math.min(maxY, panY));
+    }
+
+    function showZoomIndicator() {
+        zoomIndicator.textContent = Math.round(scale * 100) + '%';
+        zoomIndicator.classList.add('show');
+        clearTimeout(zoomIndicatorTimer);
+        zoomIndicatorTimer = setTimeout(() => zoomIndicator.classList.remove('show'), 1200);
+    }
+
+    function zoomBy(delta, originX, originY) {
+        const prevScale = scale;
+        scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale + delta));
+        if (scale === prevScale) return;
+        const cx = originX - window.innerWidth / 2;
+        const cy = originY - window.innerHeight / 2;
+        const factor = scale / prevScale;
+        panX = factor * panX + (factor - 1) * (cx - panX);
+        panY = factor * panY + (factor - 1) * (cy - panY);
+        clampPan();
+        applyTransform(false);
+        showZoomIndicator();
+    }
+
+    function resetZoom(animated) {
+        scale = 1; panX = 0; panY = 0;
+        applyTransform(animated !== false);
+        showZoomIndicator();
+    }
+
+    // ===== LIGHTBOX OPEN/CLOSE =====
+    function openLightbox() {
+        resetZoom(false);
+        buildThumbs();
+        updateLightboxContent();
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+        lightbox.classList.remove('active', 'focus-mode', 'zoomed', 'dragging');
+        document.body.style.overflow = '';
+        resetZoom(false);
+        closeNotePanel();
+        setTimeout(() => { lightboxImg.src = ''; }, 300);
+    }
+
+    function updateLightbox() {
+        resetZoom(false);
+        updateLightboxContent();
+        updateThumbActive();
+        if (notePanelOpen) openNotePanel();
+    }
+
+    function updateLightboxContent() {
+        if (!currentFilteredData.length) return;
+        const item = currentFilteredData[currentIndex];
+        const src = item.src;
+        lightboxImg.style.opacity = '0';
+        setTimeout(() => {
+            lightboxImg.src = src;
+            lightboxImg.onload = () => { lightboxImg.style.opacity = '1'; };
+            lbTitle.textContent = item.title;
+            lbCount.textContent = `${currentIndex + 1} / ${currentFilteredData.length}`;
+            updateStarUI(src);
+        }, 100);
+    }
+
+    // ===== NOTE PANEL =====
+    function openNotePanel() {
+        const src = currentSrc();
+        if (!src) return;
+        const item = currentFilteredData[currentIndex];
+        noteImgName.textContent = item?.title || src;
+        const note = imageData[src]?.note || '';
+        noteTextarea.value = note;
+        noteCharCount.textContent = `${note.length} / 500`;
+        noteSavedToast.classList.remove('show');
+        notePanel.classList.add('open');
+        notePanelOpen = true;
+        setTimeout(() => noteTextarea.focus(), 350);
+        lbNoteBtn.classList.add('active-btn');
+    }
+
+    function closeNotePanel() {
+        notePanel.classList.remove('open');
+        notePanelOpen = false;
+        lbNoteBtn.classList.remove('active-btn');
+    }
+
+    noteTextarea.addEventListener('input', () => {
+        noteCharCount.textContent = `${noteTextarea.value.length} / 500`;
+        noteSavedToast.classList.remove('show');
+    });
+
+    noteSaveBtn.addEventListener('click', async () => {
+        const src = currentSrc();
+        if (!src) return;
+        noteSaveBtn.classList.add('saving');
+        noteSaveBtn.textContent = '⏳ Đang lưu...';
+        if (!imageData[src]) imageData[src] = { starred: false, note: '' };
+        imageData[src].note = noteTextarea.value.trim();
+        await saveItemData(src);
+        updateCardNoteUI(src);
+        updateThumbActive();
+        noteSaveBtn.classList.remove('saving');
+        noteSaveBtn.textContent = '💾 Lưu';
+        noteSavedToast.classList.add('show');
+        setTimeout(() => noteSavedToast.classList.remove('show'), 2500);
+    });
+
+    noteCloseBtn.addEventListener('click', closeNotePanel);
+
+    lbNoteBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (notePanelOpen) closeNotePanel();
+        else openNotePanel();
+    });
+
+    // ===== STAR in lightbox =====
+    lbStarBtn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        const src = currentSrc();
+        if (src) await toggleStar(src);
+    });
+
+    // ===== ZOOM CONTROLS =====
+    lbStage.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        zoomBy(e.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP, e.clientX, e.clientY);
+    }, { passive: false });
+
+    lbStage.addEventListener('mousedown', (e) => {
+        if (scale <= 1) return;
+        isDragging = true;
+        lightbox.classList.add('dragging');
+        dragStartX = e.clientX; dragStartY = e.clientY;
+        panStartX = panX; panStartY = panY;
+        e.preventDefault();
+    });
+
+    window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        panX = panStartX + (e.clientX - dragStartX);
+        panY = panStartY + (e.clientY - dragStartY);
+        clampPan(); applyTransform(false);
+    });
+
+    window.addEventListener('mouseup', () => { if (!isDragging) return; isDragging = false; lightbox.classList.remove('dragging'); });
+
+    let lastTouchDist = null, lastSingleTouch = null, touchPanX = 0, touchPanY = 0;
+    lbStage.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 2) {
+            lastTouchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        } else if (e.touches.length === 1 && scale > 1) {
+            lastSingleTouch = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+            touchPanX = panX; touchPanY = panY;
+        }
+    }, { passive: true });
+
+    lbStage.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 2) {
+            e.preventDefault();
+            const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+            if (lastTouchDist) {
+                const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+                const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+                zoomBy((dist - lastTouchDist) * 0.01, midX, midY);
+            }
+            lastTouchDist = dist;
+        } else if (e.touches.length === 1 && scale > 1 && lastSingleTouch) {
+            panX = touchPanX + (e.touches[0].clientX - lastSingleTouch.x);
+            panY = touchPanY + (e.touches[0].clientY - lastSingleTouch.y);
+            clampPan(); applyTransform(false);
+        }
+    }, { passive: false });
+
+    lbStage.addEventListener('touchend', () => { lastTouchDist = null; lastSingleTouch = null; });
+
+    let swipeTouchStartX = 0;
+    lbStage.addEventListener('touchstart', (e) => { if (e.touches.length === 1) swipeTouchStartX = e.touches[0].clientX; }, { passive: true });
+    lbStage.addEventListener('touchend', (e) => {
+        if (scale > 1.01) return;
+        const dx = e.changedTouches[0].clientX - swipeTouchStartX;
+        if (Math.abs(dx) > 55) { if (dx < 0) goNext(); else goPrev(); }
+    });
+
+    let lastTap = 0;
+    lbStage.addEventListener('touchend', (e) => {
+        if (e.touches.length !== 0) return;
+        const now = Date.now();
+        if (now - lastTap < 280) {
+            if (scale > 1.01) resetZoom(true);
+            else { const t = e.changedTouches[0]; zoomBy(2, t.clientX, t.clientY); }
+        }
+        lastTap = now;
+    });
+
+    document.getElementById('zoomInBtn').addEventListener('click', (e) => { e.stopPropagation(); zoomBy(ZOOM_STEP * 2, window.innerWidth/2, window.innerHeight/2); });
+    document.getElementById('zoomOutBtn').addEventListener('click', (e) => { e.stopPropagation(); zoomBy(-ZOOM_STEP * 2, window.innerWidth/2, window.innerHeight/2); });
+    document.getElementById('resetZoomBtn').addEventListener('click', (e) => { e.stopPropagation(); resetZoom(true); });
+    zoomResetBtn2.addEventListener('click', (e) => { e.stopPropagation(); resetZoom(true); });
+
+    focusModeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        lightbox.classList.toggle('focus-mode');
+        focusModeBtn.classList.toggle('active-btn', lightbox.classList.contains('focus-mode'));
+    });
+
+    function goNext() { currentIndex = (currentIndex + 1) % currentFilteredData.length; updateLightbox(); }
+    function goPrev() { currentIndex = (currentIndex - 1 + currentFilteredData.length) % currentFilteredData.length; updateLightbox(); }
+
+    document.getElementById('nextBtn').addEventListener('click', (e) => { e.stopPropagation(); goNext(); });
+    document.getElementById('prevBtn').addEventListener('click', (e) => { e.stopPropagation(); goPrev(); });
+    document.getElementById('closeBtn').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox || e.target === lbStage) closeLightbox(); });
+
+    document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('active')) return;
+        switch(e.key) {
+            case 'Escape':
+                if (notePanelOpen) closeNotePanel();
+                else closeLightbox();
+                break;
+            case 'ArrowRight': if (scale <= 1.01) goNext(); break;
+            case 'ArrowLeft': if (scale <= 1.01) goPrev(); break;
+            case '+': case '=': zoomBy(ZOOM_STEP * 2, window.innerWidth/2, window.innerHeight/2); break;
+            case '-': zoomBy(-ZOOM_STEP * 2, window.innerWidth/2, window.innerHeight/2); break;
+            case '0': resetZoom(true); break;
+            case 'f': case 'F':
+                lightbox.classList.toggle('focus-mode');
+                focusModeBtn.classList.toggle('active-btn', lightbox.classList.contains('focus-mode'));
+                break;
+            case 's': case 'S':
+                const src = currentSrc();
+                if (src) toggleStar(src);
+                break;
+            case 'n': case 'N':
+                if (notePanelOpen) closeNotePanel();
+                else openNotePanel();
+                break;
+        }
+    });
+
+    // ===== INIT =====
+    loadAllData();
+    </script>
+</body>
+</html>
